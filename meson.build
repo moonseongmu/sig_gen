@@ -14,10 +14,12 @@ c_args = [
     '-Wshadow',
     '-Wdouble-promotion',
     '-fno-common',
+    '-ffunction-sections',
+    '-fdata-sections',
 ]
 
 map_file_arg = '-Wl,-Map=' + meson.project_name() + '.map'
-c_link_args = [map_file_arg, '-nostartfiles']
+c_link_args = [map_file_arg, '-nostartfiles', '-Wl,--gc-sections']
 
 subdir('sig_gen_core')
 subdir('interface')

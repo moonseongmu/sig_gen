@@ -30,6 +30,22 @@ src += files(
     'Src/system_stm32h7xx.c',
 )
 
+add_project_arguments(
+    '-DUSE_FULL_LL_DRIVER',
+    '-DHSE_VALUE=25000000',
+    '-DHSE_STARTUP_TIMEOUT=100',
+    '-DLSE_STARTUP_TIMEOUT=5000',
+    '-DLSE_VALUE=32768',
+    '-DEXTERNAL_CLOCK_VALUE=12288000',
+    '-DHSI_VALUE=64000000',
+    '-DLSI_VALUE=32000',
+    '-DVDD_VALUE=3300',
+    '-DUSE_PWR_LDO_SUPPLY',
+    '-DSTM32H723xx',
+    '-DUSE_HAL_DRIVER',
+    language: 'c',
+)
+
 src += files(
     'Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal.c',
     'Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_adc.c',
@@ -161,19 +177,3 @@ st_inc = include_directories(
 )
 
 inc += [st_inc]
-
-add_project_arguments(
-    '-DUSE_FULL_LL_DRIVER',
-    '-DHSE_VALUE=25000000',
-    '-DHSE_STARTUP_TIMEOUT=100',
-    '-DLSE_STARTUP_TIMEOUT=5000',
-    '-DLSE_VALUE=32768',
-    '-DEXTERNAL_CLOCK_VALUE=12288000',
-    '-DHSI_VALUE=64000000',
-    '-DLSI_VALUE=32000',
-    '-DVDD_VALUE=3300',
-    '-DUSE_PWR_LDO_SUPPLY',
-    '-DSTM32H723xx',
-    '-DUSE_HAL_DRIVER',
-    language: 'c',
-)

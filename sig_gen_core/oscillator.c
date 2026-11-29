@@ -53,7 +53,7 @@ void oscillator_task(void *params)
     oscillator->dds.tuning_word = freq_to_tuning_word(oscillator->out_freq,
                                                       oscillator->clock_freq);
     oscillator->dds.phase_accumulator = 0;
-    oscillator->dds.wave_type = SAW;
+    oscillator->dds.wave_type = SIN;
 
     block_transfer_start();
 
