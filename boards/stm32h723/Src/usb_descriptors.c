@@ -125,7 +125,7 @@ enum
 static char const *string_desc_arr[] = {
     (const char[]){ 0x09,
                     0x04 }, // 0: is supported language is English (0x0409)
-    "cowsarefalling",       // 1: Manufacturer
+    "Moon Seongmu",         // 1: Manufacturer
     "Signal Generator",     // 2: Product
     "0000",                 // 3: Serials will use unique ID if possible
     "TinyUSB CDC",          // 4: CDC Interface

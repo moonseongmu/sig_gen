@@ -161,9 +161,9 @@ void block_transfer_init(oscillator_t *oscillator)
     // set output frequency and system clock frequency !!!FOR TESTING!!!
 
     // timer output frequecy is 1MHz
-    oscillator->clock_freq = 1000000;
+    oscillator->clock_freq = 1000000.0f;
 
-    oscillator->out_freq = 1000;
+    oscillator->out_freq = 1000.0f;
 }
 
 // output to dac at timer rate
