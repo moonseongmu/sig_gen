@@ -59,8 +59,18 @@ void oscillator_task(void *params)
 
     while (1)
     {
-        // block task until block_transfer_complete_isr unblocks
-        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        // block task until the block tranfers completes and
+        // block_transfer_complete_isr unblocks
+        // times out in 10ms, 1MHz dac output clock x 512 samples = .5ms
+        uint32_t notify_return = ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(10));
+        if (notify_return == 0)
+        {
+            // if timeout, block indefinitely for debugging
+            while (true)
+            {
+                ;
+            }
+        }
         if (oscillator->buffers_swapped == true)
         {
             fill_buffer(oscillator);
