@@ -39,4 +39,4 @@ executable(
 
 elf_file = '@BUILD_ROOT@/' + meson.project_name() + '.elf'
 pyocd_config = '--config=' + '@SOURCE_ROOT@' + '/pyocd.yaml'
-run_target('flash', command: ['pyocd', 'flash', elf_file, pyocd_config])
+run_target('flash', command: ['pyocd', 'flash', elf_file, pyocd_config, '-f 100k'])
