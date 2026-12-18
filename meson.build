@@ -2,7 +2,7 @@ project(
     'sig_gen',
     'c',
     meson_version: '>=1.1',
-    default_options: ['c_std=c23', 'default_library=static'],
+    default_options: ['c_std=c23', 'default_library=static', 'buildtype=plain'],
 )
 
 src = []
@@ -20,6 +20,16 @@ c_args = [
 
 map_file_arg = '-Wl,-Map=' + meson.project_name() + '.map'
 c_link_args = [map_file_arg, '-nostartfiles', '-Wl,--gc-sections']
+
+build_opt = get_option('build')
+if build_opt == 'debug'
+    c_args += ['-g3', '-Og']
+
+elif build_opt == 'release'
+
+    c_args += ['-Os']
+
+endif
 
 subdir('sig_gen_core')
 subdir('interface')

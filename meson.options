@@ -4,3 +4,5 @@ option(
     choices: ['weact_stm32h723', 'stm32h723_custom'],
     value: 'stm32h723_custom',
 )
+
+option('build', type: 'combo', choices: ['debug', 'optimised'], value: 'debug')

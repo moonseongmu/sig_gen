@@ -240,7 +240,7 @@ void SystemClock_Config(void)
     LL_RCC_PLL_SetSource(LL_RCC_PLLSOURCE_HSE);
     LL_RCC_PLL1P_Enable();
     LL_RCC_PLL1R_Enable();
-    LL_RCC_PLL1_SetVCOInputRange(LL_RCC_PLLINPUTRANGE_8_16);
+    LL_RCC_PLL1_SetVCOInputRange(LL_RCC_PLLINPUTRANGE_2_4);
     LL_RCC_PLL1_SetVCOOutputRange(LL_RCC_PLLVCORANGE_WIDE);
     LL_RCC_PLL1_SetM(4);
     LL_RCC_PLL1_SetN(275);
@@ -255,12 +255,12 @@ void SystemClock_Config(void)
     }
 
     LL_RCC_PLL3Q_Enable();
-    LL_RCC_PLL3_SetVCOInputRange(LL_RCC_PLLINPUTRANGE_1_2);
-    LL_RCC_PLL3_SetVCOOutputRange(LL_RCC_PLLVCORANGE_MEDIUM);
+    LL_RCC_PLL3_SetVCOInputRange(LL_RCC_PLLINPUTRANGE_8_16);
+    LL_RCC_PLL3_SetVCOOutputRange(LL_RCC_PLLVCORANGE_WIDE);
     LL_RCC_PLL3_SetM(1);
     LL_RCC_PLL3_SetN(24);
     LL_RCC_PLL3_SetP(2);
-    LL_RCC_PLL3_SetQ(2);
+    LL_RCC_PLL3_SetQ(4);
     LL_RCC_PLL3_SetR(2);
     LL_RCC_PLL3_Enable();
 

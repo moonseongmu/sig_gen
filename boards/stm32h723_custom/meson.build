@@ -32,7 +32,7 @@ src += files(
 
 add_project_arguments(
     '-DUSE_FULL_LL_DRIVER',
-    '-DHSE_VALUE=25000000',
+    '-DHSE_VALUE=8000000',
     '-DHSE_STARTUP_TIMEOUT=100',
     '-DLSE_STARTUP_TIMEOUT=5000',
     '-DLSE_VALUE=32768',
