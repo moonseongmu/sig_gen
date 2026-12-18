@@ -97,14 +97,16 @@ void block_transfer_end(void);
 // initialise usb peripheral
 void usb_init(void);
 
-extern TaskHandle_t cdc_task_handle;
-
-void usb_device_task(void *params);
-void usb_cdc_task(void *params [[maybe_unused]]);
-
 //------------ implemented in app code ------------//
 
 // implemented in oscillator.c
 // swaps buffers & gives notification to oscillation_task & yields
 // call from isr that fires when block transfer completes
 void block_transfer_complete_ISR(void);
+
+// implemented in usb_task.c
+// handles usb communication
+extern TaskHandle_t cdc_task_handle;
+
+void usb_device_task(void *params);
+void usb_cdc_task(void *params [[maybe_unused]]);
