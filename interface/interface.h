@@ -70,7 +70,7 @@ typedef struct oscillator_t
 
 //------------ port to implement ------------//
 
-// debugging facilities
+// dwt debugging facilities
 void clear_cyccnt(void);
 
 void start_cyccnt(void);
@@ -80,6 +80,7 @@ void stop_cyccnt(void);
 uint32_t get_cyccnt(void);
 // debugging facilities
 
+// initialise clocks, hals, systicks, etc
 void system_init(void);
 
 // led blnk task
