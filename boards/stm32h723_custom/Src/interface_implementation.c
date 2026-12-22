@@ -115,6 +115,19 @@ void block_transfer_init(oscillator_t *oscillator)
                                                 .Pull = LL_GPIO_PULL_NO };
     LL_GPIO_Init(GPIOA, &dac_pin_init_struct);
 
+    // init vrefbuf
+    // enble vrefbuf periph clock
+    LL_APB4_GRP1_EnableClock(LL_APB4_GRP1_PERIPH_VREF);
+    // set vref_buf to 2.5v
+    LL_VREFBUF_SetVoltageScaling(LL_VREFBUF_VOLTAGE_SCALE0);
+    // enable vrefbuf and disable hiz for internal voltage reference mode
+    LL_VREFBUF_Enable();
+    LL_VREFBUF_DisableHIZ();
+    // wait until vrefbuf is ready
+    while (LL_VREFBUF_IsVREFReady() != 1)
+    {
+    }
+
     // init dac
     LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_DAC12);
     LL_DAC_InitTypeDef dac_init_struct = {
