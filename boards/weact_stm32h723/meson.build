@@ -43,6 +43,7 @@ add_project_arguments(
     '-DUSE_PWR_LDO_SUPPLY',
     '-DSTM32H723xx',
     '-DUSE_HAL_DRIVER',
+    '-D__PROGRAM_START=_start',
     language: 'c',
 )
 
@@ -173,6 +174,7 @@ src += files(
 st_inc = include_directories(
     'Src',
     'Drivers/CMSIS/Device/ST/STM32H7xx/Include',
+    'Drivers/CMSIS/Core/Include',
     'Drivers/STM32H7xx_HAL_Driver/Inc',
 )
 

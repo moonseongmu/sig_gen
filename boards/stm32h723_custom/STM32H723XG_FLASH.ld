@@ -66,6 +66,7 @@ FLASH (rx)      : ORIGIN = 0x8000000, LENGTH = 1024K
 /* Highest address of the user mode stack */
 _estack = ORIGIN(DTCMRAM) + LENGTH(DTCMRAM);    /* end of RAM */
 PROVIDE(__stack = _estack);
+PROVIDE(__StackTop = _estack);
 _sstack = _estack - _Min_Stack_Size;
 /* Generate a link error if heap and stack don't fit into RAM */
 _Min_Heap_Size = 0x200;      /* required amount of heap  */

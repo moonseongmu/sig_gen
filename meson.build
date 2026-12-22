@@ -33,7 +33,6 @@ endif
 
 subdir('sig_gen_core')
 subdir('interface')
-subdir('CMSIS')
 subdir('external')
 subdir('boards')
 

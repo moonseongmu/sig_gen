@@ -39,7 +39,7 @@
 // cycle counting utils
 void init_cyccnt(void)
 {
-    SET_BIT(DCB->DEMCR, DCB_DEMCR_TRCENA_Msk);
+    SET_BIT(CoreDebug->DEMCR, CoreDebug_DEMCR_TRCENA_Msk);
 }
 
 void clear_cyccnt(void)
