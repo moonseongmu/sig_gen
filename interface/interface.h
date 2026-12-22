@@ -110,4 +110,4 @@ void block_transfer_complete_ISR(void);
 extern TaskHandle_t cdc_task_handle;
 
 void usb_device_task(void *params);
-void usb_cdc_task(void *params [[maybe_unused]]);
+void usb_cdc_task(void *params);

@@ -21,3 +21,19 @@ cd build
 meson compile
 meson compile flash
 ```
+
+to change build options:
+```
+cd build
+meson configure -Dbuild=optimised
+```
+
+
+## open source licenses 
+
+This software relies on the following open source software: 
+
+CMSIS core: Apache 2.0
+STM32 CMSIS device: Apache 2.0
+FreeRTOS: MIT
+TinyUSB: MIT
